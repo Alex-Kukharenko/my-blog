@@ -1,0 +1,42 @@
+.header {
+  border-bottom: 1px solid #eee;
+  padding: 1rem 2rem;
+}
+
+.nav {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: inherit;
+  margin-right: auto;
+}
+
+.navLink {
+  text-decoration: none;
+  color: gray;
+  font-size: 0.95rem;
+}
+
+.navLink:hover {
+  color: black;
+}
+
+.main {
+  min-height: calc(100vh - 120px);
+}
+
+.footer {
+  border-top: 1px solid #eee;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: gray;
+  font-size: 0.85rem;
+}
