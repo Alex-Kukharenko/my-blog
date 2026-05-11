@@ -2,20 +2,32 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPosts, getPost } from '@/lib/api'
 import styles from './BlogPost.module.css'
+import type { Metadata } from 'next'
+
+type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
   const posts = await getPosts()
   return posts.map((post) => ({ slug: post.slug }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
+
   if (!post) return { title: 'Статья не найдена' }
 
   return {
     title: post.title,
     description: post.excerpt,
+
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: `/blog/${post.slug}`,
+      type: 'article',
+      publishedTime: post.date,
+    },
   }
 }
 

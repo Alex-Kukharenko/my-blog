@@ -1,6 +1,17 @@
 import Link from 'next/link'
 import styles from './Home.module.css'
 import { getPosts } from '@/lib/api'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Главная',
+  description: 'Все статьи блога о технологиях, саморазвитии и путешествиях',
+  openGraph: {
+    title: 'Мой блог',
+    description: 'Все статьи блога о технологиях, саморазвитии и путешествиях',
+    url: '/',
+  },
+}
 
 export default async function HomePage() {
   const posts = await getPosts()
