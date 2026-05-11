@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPostsByCategory } from '@/lib/api'
+import styles from './Categorypage.module.css'
+import { pluralize } from '@/lib/utils'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -16,33 +18,32 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params
-
+  const decoded = decodeURIComponent(slug)
   const posts = await getPostsByCategory(slug)
 
   if (posts.length === 0) notFound()
 
   return (
-    <main>
-      <header>
-        <Link href="/blog/categories">← Все категории</Link>
-        <h1>Категория: {slug}</h1>
-        <p>{posts.length} статей</p>
-      </header>
-
-      <ul>
+    <main className={styles.container}>
+      <Link href="/blog/categories" className={styles.back}>
+        ← Все категории
+      </Link>
+      <h1 className={styles.heading}>Категория: {decoded}</h1>
+      {posts.length} {pluralize(posts.length, 'статья', 'статьи', 'статей')}
+      <ul className={styles.list}>
         {posts.map((post) => (
-          <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`}>
-              <h2>{post.title}</h2>
+          <li key={post.slug} className={styles.card}>
+            <Link href={`/blog/${post.slug}`} className={styles.link}>
+              <h2 className={styles.cardTitle}>{post.title}</h2>
+              <time className={styles.cardDate} dateTime={post.date}>
+                {new Date(post.date).toLocaleDateString('ru-RU', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </time>
+              <p className={styles.cardExcerpt}>{post.excerpt}</p>
             </Link>
-            <time dateTime={post.date}>
-              {new Date(post.date).toLocaleDateString('ru-RU', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-              })}
-            </time>
-            <p>{post.excerpt}</p>
           </li>
         ))}
       </ul>

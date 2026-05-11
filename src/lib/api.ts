@@ -29,19 +29,17 @@ export async function getPosts(): Promise<Post[]> {
   return fetchPosts()
 }
 
-// Один пост по slug — фильтруем локально
 export async function getPost(slug: string): Promise<Post | null> {
   const posts = await fetchPosts()
   return posts.find((p) => p.slug === slug) ?? null
 }
 
-// Посты категории — фильтруем локально
 export async function getPostsByCategory(category: string): Promise<Post[]> {
   const posts = await fetchPosts()
-  return posts.filter((p) => p.category === category)
+  const decoded = decodeURIComponent(category)
+  return posts.filter((p) => p.category === decoded)
 }
 
-// Уникальные категории с количеством постов
 export async function getCategories(): Promise<{ slug: string; count: number }[]> {
   const posts = await fetchPosts()
   const map = new Map<string, number>()

@@ -1,0 +1,66 @@
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: gray;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.back:hover {
+  color: #0070f3;
+}
+
+.heading {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.count {
+  color: gray;
+  margin-bottom: 2rem;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card {
+  border-bottom: 1px solid #eee;
+  padding: 1rem 0;
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.link:hover .cardTitle {
+  color: #0070f3;
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+  transition: color 0.2s;
+}
+
+.cardDate {
+  color: gray;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+  display: block;
+}
+
+.cardExcerpt {
+  color: gray;
+  margin: 0;
+  font-size: 0.95rem;
+}

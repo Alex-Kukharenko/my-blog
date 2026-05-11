@@ -1,0 +1,49 @@
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.heading {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: gray;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.section {
+  border-bottom: 1px solid #eee;
+  padding: 1.5rem 0;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+.text {
+  color: gray;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 2rem;
+  color: gray;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.back:hover {
+  color: #0070f3;
+}

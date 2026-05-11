@@ -21,14 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  console.log(slug)
   const post = await getPost(slug)
-  console.log(post)
   if (!post) notFound()
 
   return (
     <main className={styles.container}>
-      <Link href="/blog" className={styles.back}>
+      <Link href="/" className={styles.back}>
         ← Все статьи
       </Link>
 

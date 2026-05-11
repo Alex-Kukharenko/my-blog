@@ -20,8 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/blog/categories" className={styles.navLink}>
               Категории
             </Link>
-            <Link href="/" className={styles.navLink}>
-              Главная
+            <Link href="/about" className={styles.navLink}>
+              О нас
             </Link>
           </nav>
         </header>
