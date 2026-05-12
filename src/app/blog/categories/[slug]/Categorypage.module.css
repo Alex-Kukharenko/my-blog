@@ -1,66 +1,36 @@
+/* Наследует базовые стили из globals.css */
+
 .container {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 2rem;
+  composes: page-container from global;
 }
-
 .back {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  color: gray;
-  text-decoration: none;
-  font-size: 0.95rem;
+  composes: back-link from global;
 }
-
-.back:hover {
-  color: #0070f3;
-}
-
 .heading {
-  font-size: 2rem;
-  margin-bottom: 0.25rem;
+  composes: page-heading from global;
 }
-
 .count {
-  color: gray;
-  margin-bottom: 2rem;
+  composes: page-subtitle from global;
 }
-
 .list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  composes: card-list from global;
 }
-
 .card {
-  border-bottom: 1px solid #eee;
-  padding: 1rem 0;
+  composes: card-item from global;
 }
-
 .link {
-  text-decoration: none;
-  color: inherit;
+  composes: card-link from global;
 }
-
-.link:hover .cardTitle {
-  color: #0070f3;
-}
-
 .cardTitle {
-  font-size: 1.1rem;
-  margin: 0 0 0.25rem;
-  transition: color 0.2s;
+  composes: card-title from global;
+}
+.cardExcerpt {
+  composes: card-meta from global;
 }
 
 .cardDate {
-  color: gray;
+  composes: card-meta from global;
   font-size: 0.85rem;
-  margin: 0 0 0.5rem;
+  margin-bottom: 0.5rem;
   display: block;
-}
-
-.cardExcerpt {
-  color: gray;
-  margin: 0;
-  font-size: 0.95rem;
 }
