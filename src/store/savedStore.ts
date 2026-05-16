@@ -23,6 +23,6 @@ export const useSavedStore = create<SavedStore>()(
 
       isSaved: (slug) => get().savedSlugs.includes(slug),
     }),
-    { name: 'saved-posts' },
+    { name: 'saved-posts', skipHydration: true },
   ),
 )

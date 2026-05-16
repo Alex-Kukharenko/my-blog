@@ -24,6 +24,6 @@ export const useLikesStore = create<LikesStore>()(
 
       getLikes: (slug) => get().likes[slug] ?? 0,
     }),
-    { name: 'post-likes' },
+    { name: 'post-likes', skipHydration: true },
   ),
 )
