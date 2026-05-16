@@ -48,9 +48,8 @@ export default function RootLayout({ children, sidebar }: Props) {
       </div>
 
       <footer className={styles.footer}>
-        <p>© 2026 Мой блог</p>
+        <p>© {new Date().getFullYear()} Мой блог</p>
       </footer>
     </>
   )
 }
-
