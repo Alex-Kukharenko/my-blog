@@ -1,0 +1,11 @@
+.container {
+  composes: page-container from global;
+}
+
+.heading {
+  composes: page-heading from global;
+}
+
+.subtitle {
+  composes: page-subtitle from global;
+}

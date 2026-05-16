@@ -12,6 +12,9 @@ export default function Header() {
         <Link href="/blog/categories" className={styles.navLink}>
           Категории
         </Link>
+        <Link href="/blog/client" className={styles.navLink}>
+          Клиентская загрузка
+        </Link>
         <Link href="/about" className={styles.navLink}>
           О нас
         </Link>
