@@ -43,7 +43,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </Link>
 
       <article className={styles.article}>
-        <Link href={`/blog/categories/${post.category}`} className={styles.category}>
+        <Link
+          href={`/blog/categories/${encodeURIComponent(post.category)}`}
+          className={styles.category}
+        >
           {post.category}
         </Link>
 
