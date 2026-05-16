@@ -35,7 +35,7 @@ src/
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/your-username/my-blog.git
+git clone https://github.com/Alex-Kukharenko/my-blog.git
 cd my-blog
 ```
 
