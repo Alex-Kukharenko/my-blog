@@ -3,6 +3,7 @@ import styles from './Layout.module.css'
 import type { PropsWithChildren } from 'react'
 import Header from '@/components/Header/Header'
 import StoreHydration from '@/components/StoreHydration/StoreHydration'
+import ThemeProvider from '@/components/ThemeProvider/ThemeProvider'
 
 type Props = PropsWithChildren<{
   sidebar: React.ReactNode
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children, sidebar }: Props) {
   return (
     <>
+      <ThemeProvider />
       <StoreHydration />
       <Header />
 

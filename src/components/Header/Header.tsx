@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import styles from './Header.module.css'
+import ThemeToggle from '../ThemeToggle/ThemeToggle'
 
 export default function Header() {
   return (
@@ -14,6 +15,7 @@ export default function Header() {
         <Link href="/about" className={styles.navLink}>
           О нас
         </Link>
+        <ThemeToggle />
       </nav>
     </header>
   )
