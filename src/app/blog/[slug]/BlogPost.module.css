@@ -37,3 +37,11 @@
 .category:hover {
   opacity: 0.7;
 }
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
