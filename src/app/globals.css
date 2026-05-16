@@ -4,17 +4,14 @@
 :root {
   --background: #fdfaf5;
   --foreground: #1c1917;
-
   --color-muted: #78716c;
   --color-muted-light: #a8a29e;
   --color-border: #ede8df;
   --color-accent: #c47a3a;
   --color-link: #4f7ec4;
   --color-surface: #f5f0e8;
-
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'DM Sans', Arial, Helvetica, sans-serif;
-
   --max-width-content: 700px;
   --max-width-layout: 1280px;
   --padding-page: 2rem;

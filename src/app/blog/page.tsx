@@ -2,6 +2,8 @@ import PostCard from '@/components/PostCard/PostCard'
 import styles from './Home.module.css'
 import { getPosts } from '@/lib/api'
 import type { Metadata } from 'next'
+import SavedPanel from '@/components/SavedPanel/SavedPanel'
+import CategoryFilter from '@/components/CategoryFilter/CategoryFilter'
 
 export const metadata: Metadata = {
   title: 'Все статьи',
@@ -15,16 +17,13 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const posts = await getPosts()
-
+  const categories = [...new Set(posts.map((p) => p.category))]
   return (
     <main className={styles.container}>
       <h1 className={styles.heading}>Блог</h1>
       <p className={styles.count}>{posts.length} статей</p>
-      <ul className={styles.list}>
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </ul>
+      <SavedPanel posts={posts} />
+      <CategoryFilter posts={posts} categories={categories} />
     </main>
   )
 }
