@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import styles from './Layout.module.css'
-import '@/app/globals.css'
 import type { PropsWithChildren } from 'react'
+import Header from '@/components/Header/Header'
 
 type Props = PropsWithChildren<{
   sidebar: React.ReactNode
@@ -25,25 +24,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children, sidebar }: Props) {
   return (
     <>
-      <header className={styles.header}>
-        <nav className={styles.nav}>
-          <Link href="/" className={styles.logo}>
-            Мой блог
-          </Link>
-          <Link href="/blog" className={styles.navLink}>
-            Все статьи
-          </Link>
-          <Link href="/blog/categories" className={styles.navLink}>
-            Категории
-          </Link>
-          <Link href="/about" className={styles.navLink}>
-            О проекте
-          </Link>
-        </nav>
-      </header>
+      <Header />
 
       <div className={styles.layout}>
-        {sidebar}
+        <aside className={styles.sidebar}>{sidebar}</aside>
         <main className={styles.main}>{children}</main>
       </div>
 

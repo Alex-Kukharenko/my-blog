@@ -9,10 +9,10 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #aaa;
+  color: var(--color-muted);
   margin: 0 0 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .list {
@@ -24,7 +24,7 @@
 }
 
 .item {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .link {
@@ -36,19 +36,19 @@
 }
 
 .link:hover .title {
-  color: #0070f3;
+  color: var(--color-link);
 }
 
 .category {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #aaa;
+  color: var(--color-muted-light);
 }
 
 .title {
   font-size: 0.9rem;
-  color: #555;
+  color: var(--color-muted);
   line-height: 1.4;
   transition: color 0.2s;
 }
