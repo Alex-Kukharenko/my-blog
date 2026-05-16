@@ -1,20 +1,51 @@
-.section {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 2rem;
+/* Сайдбар — параллельный маршрут @sidebar */
+
+.sidebar {
+  position: sticky;
+  top: 72px;
+  align-self: start;
 }
 
-.breadcrumb {
-  font-size: 0.85rem;
-  color: gray;
-  margin-bottom: 2rem;
+.label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.breadcrumb a {
-  color: gray;
+.list {
+  composes: card-list from global;
+}
+.item {
+  composes: card-item from global;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
   text-decoration: none;
 }
 
-.breadcrumb a:hover {
-  color: black;
+.link:hover .title {
+  color: var(--color-accent);
+}
+
+.category {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.title {
+  font-size: 0.9rem;
+  color: var(--foreground);
+  line-height: 1.4;
+  transition: color 0.2s;
 }

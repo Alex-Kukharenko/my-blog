@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import { getPosts, getPost } from '@/lib/api'
 import styles from './BlogPost.module.css'
 import type { Metadata } from 'next'
+import LikeButton from '@/components/LikeButton/LikeButton'
+import SaveButton from '@/components/SaveButton/SaveButton'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -38,12 +40,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <main className={styles.container}>
-      <Link href="/" className={styles.back}>
+      <Link href="/blog" className={styles.back}>
         ← Все статьи
       </Link>
 
       <article className={styles.article}>
-        <Link href={`/blog/categories/${post.category}`} className={styles.category}>
+        <Link
+          href={`/blog/categories/${encodeURIComponent(post.category)}`}
+          className={styles.category}
+        >
           {post.category}
         </Link>
 
@@ -59,6 +64,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </p>
 
         <p className={styles.body}>{post.body}</p>
+
+        <div className={styles.actions}>
+          <LikeButton slug={post.slug} />
+          <SaveButton slug={post.slug} />
+        </div>
       </article>
     </main>
   )
