@@ -1,50 +1,31 @@
 .container {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 2rem;
+  composes: page-container from global;
 }
-
 .heading {
-  font-size: 2rem;
-  margin-bottom: 0.25rem;
+  composes: page-heading from global;
 }
-
 .count {
-  color: gray;
-  margin-bottom: 2rem;
+  composes: page-subtitle from global;
 }
-
 .list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  composes: card-list from global;
 }
-
 .card {
-  border-bottom: 1px solid #eee;
-  padding: 1rem 0;
+  composes: card-item from global;
 }
 
 .link {
-  text-decoration: none;
-  color: inherit;
+  composes: card-link from global;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.link:hover .categoryName {
-  color: #0070f3;
-}
-
 .categoryName {
-  font-size: 1.1rem;
-  margin: 0;
-  transition: color 0.2s;
+  composes: card-title from global;
+  text-transform: uppercase;
 }
-
 .categoryCount {
-  color: gray;
-  font-size: 0.95rem;
+  composes: card-meta from global;
 }
 

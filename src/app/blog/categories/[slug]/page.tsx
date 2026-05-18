@@ -1,9 +1,11 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPostsByCategory } from '@/lib/api'
+import PostCard from '@/components/PostCard/PostCard'
 import styles from './Categorypage.module.css'
 import { pluralize } from '@/lib/utils'
 import type { Metadata } from 'next'
+
 type Props = {
   params: Promise<{ slug: string }>
 }
@@ -22,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
   }
 }
+
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params
   const decoded = decodeURIComponent(slug)
@@ -35,22 +38,12 @@ export default async function CategoryPage({ params }: Props) {
         ← Все категории
       </Link>
       <h1 className={styles.heading}>Категория: {decoded}</h1>
-      {posts.length} {pluralize(posts.length, 'статья', 'статьи', 'статей')}
+      <p className={styles.count}>
+        {posts.length} {pluralize(posts.length, 'статья', 'статьи', 'статей')}
+      </p>
       <ul className={styles.list}>
         {posts.map((post) => (
-          <li key={post.slug} className={styles.card}>
-            <Link href={`/blog/${post.slug}`} className={styles.link}>
-              <h2 className={styles.cardTitle}>{post.title}</h2>
-              <time className={styles.cardDate} dateTime={post.date}>
-                {new Date(post.date).toLocaleDateString('ru-RU', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </time>
-              <p className={styles.cardExcerpt}>{post.excerpt}</p>
-            </Link>
-          </li>
+          <PostCard key={post.id} post={post} showDate />
         ))}
       </ul>
     </main>
