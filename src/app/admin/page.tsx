@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getPosts } from '@/lib/api'
 import styles from './AdminPage.module.css'
+import RevalidateButton from '@/components/RevalidateButton/RevalidateButton'
 
 export const metadata = {
   title: 'Все статьи',
@@ -13,9 +14,12 @@ export default async function AdminPage() {
     <div>
       <div className={styles.header}>
         <h1 className={styles.heading}>Все статьи</h1>
-        <Link href="/admin/new" className={styles.button}>
-          + Новая статья
-        </Link>
+        <div className={styles.headerActions}>
+          <RevalidateButton />
+          <Link href="/admin/new" className={styles.button}>
+            + Новая статья
+          </Link>
+        </div>
       </div>
 
       <table className={styles.table}>

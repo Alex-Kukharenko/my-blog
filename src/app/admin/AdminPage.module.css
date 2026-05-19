@@ -59,3 +59,9 @@
 .edit:hover {
   text-decoration: underline;
 }
+
+.headerActions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}

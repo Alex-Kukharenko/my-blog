@@ -19,7 +19,10 @@ async function fetchPosts(): Promise<Post[]> {
       Accept: 'application/json',
       'Content-Type': 'application/json',
     },
-    next: { revalidate: 3600 },
+    next: {
+      revalidate: 3600,
+      tags: ['posts'],
+    },
   })
   if (!res.ok) throw new Error(`Ошибка загрузки: ${res.status}`)
   return res.json()

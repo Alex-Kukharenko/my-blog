@@ -1,10 +1,24 @@
 import { createPost } from '../actions'
 import styles from './NewPost.module.css'
 
-export default function NewPostPage() {
+type Props = {
+  searchParams: Promise<{ error?: string }>
+}
+
+const errorMessages: Record<string, string> = {
+  empty: 'Все поля обязательны',
+  short: 'Заголовок слишком короткий',
+}
+
+export default async function NewPostPage({ searchParams }: Props) {
+  const { error } = await searchParams
+  const errorMessage = error ? errorMessages[error] : null
+
   return (
     <div>
       <h1 className={styles.heading}>Новая статья</h1>
+
+      {errorMessage && <p className={styles.error}>{errorMessage}</p>}
 
       <form className={styles.form} action={createPost}>
         <div className={styles.field}>

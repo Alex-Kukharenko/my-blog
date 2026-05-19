@@ -1,27 +1,40 @@
 'use server'
-import { revalidatePath } from 'next/cache'
+
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
-type ActionResult = {
-  success: boolean
-  error?: string
+
+// ручной сброс кэша страницы блога
+export async function revalidateBlog() {
+  revalidatePath('/blog')
+  return { success: true }
 }
 
-export async function createPost(formData: FormData): Promise<ActionResult> {
+// ручной сброс кэша по тегу
+export async function revalidateByTag(tag: string) {
+  revalidateTag(tag)
+  return { success: true }
+}
+
+// создание статьи
+export async function createPost(formData: FormData) {
   const title = formData.get('title') as string
   const category = formData.get('category') as string
   const excerpt = formData.get('excerpt') as string
   const body = formData.get('body') as string
 
   if (!title || !category || !excerpt || !body) {
-    return { success: false, error: 'Все поля обязательны' }
+    redirect('/admin/new?error=empty')
   }
 
   if (title.length < 3) {
-    return { success: false, error: 'Заголовок слишком короткий' }
+    redirect('/admin/new?error=short')
   }
+
   await new Promise((resolve) => setTimeout(resolve, 500))
   console.log('📝 Новая статья:', { title, category, excerpt, body })
-  revalidatePath('/blog')
+
+  await revalidateByTag('posts')
+  await revalidateBlog()
   revalidatePath('/admin')
 
   redirect('/admin')
