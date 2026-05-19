@@ -1,34 +1,12 @@
-'use client'
-
-import { useRouter } from 'next/navigation'
+import { createPost } from '../actions'
 import styles from './NewPost.module.css'
 
 export default function NewPostPage() {
-  const router = useRouter()
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-
-    // читаем все поля формы одним махом
-    const formData = new FormData(e.currentTarget)
-
-    const post = {
-      title: formData.get('title') as string,
-      category: formData.get('category') as string,
-      excerpt: formData.get('excerpt') as string,
-      body: formData.get('body') as string,
-    }
-
-    console.log('Новая статья:', post)
-    alert('Статья создана! (имитация)')
-    router.push('/admin')
-  }
-
   return (
     <div>
       <h1 className={styles.heading}>Новая статья</h1>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
+      <form className={styles.form} action={createPost}>
         <div className={styles.field}>
           <label className={styles.label}>Заголовок</label>
           <input className={styles.input} name="title" placeholder="Введите заголовок" required />
@@ -69,9 +47,9 @@ export default function NewPostPage() {
           <button type="submit" className={styles.button}>
             Создать статью
           </button>
-          <button type="button" className={styles.cancel} onClick={() => router.push('/admin')}>
+          <a href="/admin" className={styles.cancel}>
             Отмена
-          </button>
+          </a>
         </div>
       </form>
     </div>
