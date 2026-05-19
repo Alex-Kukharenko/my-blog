@@ -9,13 +9,11 @@ export async function revalidateBlog() {
   return { success: true }
 }
 
-// ручной сброс кэша по тегу
 export async function revalidateByTag(tag: string) {
-  revalidateTag(tag)
+  revalidateTag(tag, 'fetch')
   return { success: true }
 }
 
-// создание статьи
 export async function createPost(formData: FormData) {
   const title = formData.get('title') as string
   const category = formData.get('category') as string
