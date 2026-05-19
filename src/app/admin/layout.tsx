@@ -47,6 +47,9 @@ export default function AdminLayout({ children }: PropsWithChildren) {
           <Link href="/isr" className={styles.navLink}>
             ⏱️ ISR
           </Link>
+          <Link href="/streaming" className={styles.navLink}>
+            🌊 Streaming
+          </Link>
         </nav>
       </aside>
       <main className={styles.main}>{children}</main>
