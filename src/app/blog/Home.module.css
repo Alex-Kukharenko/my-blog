@@ -1,0 +1,24 @@
+.container {
+  composes: page-container from global;
+}
+.heading {
+  composes: page-heading from global;
+}
+.count {
+  composes: page-subtitle from global;
+}
+.list {
+  composes: card-list from global;
+}
+.card {
+  composes: card-item from global;
+}
+.link {
+  composes: card-link from global;
+}
+.cardTitle {
+  composes: card-title from global;
+}
+.cardExcerpt {
+  composes: card-meta from global;
+}
