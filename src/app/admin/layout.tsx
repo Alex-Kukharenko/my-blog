@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react'
 import Link from 'next/link'
 import styles from './Admin.module.css'
+import LogoutButton from '@/components/LogoutButton'
 
 export const metadata = {
   title: {
@@ -51,6 +52,9 @@ export default function AdminLayout({ children }: PropsWithChildren) {
             🌊 Streaming
           </Link>
         </nav>
+        <div style={{ marginTop: 'auto', paddingTop: '2rem' }}>
+          <LogoutButton />
+        </div>
       </aside>
       <main className={styles.main}>{children}</main>
     </div>

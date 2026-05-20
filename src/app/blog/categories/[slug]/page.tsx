@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPostsByCategory } from '@/lib/api'
 import PostCard from '@/components/PostCard/PostCard'
-import styles from './Categorypage.module.css'
+import styles from './CategoryPage.module.css'
 import { pluralize } from '@/lib/utils'
 import type { Metadata } from 'next'
 
