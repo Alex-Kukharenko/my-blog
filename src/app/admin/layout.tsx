@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from 'react'
 import Link from 'next/link'
 import styles from './Admin.module.css'
-import LogoutButton from '@/components/LogoutButton'
+import LogoutButton from '@/components/LogoutButton/LogoutButton'
 
 export const metadata = {
   title: {

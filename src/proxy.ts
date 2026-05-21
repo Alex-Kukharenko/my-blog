@@ -1,16 +1,15 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN ?? 'secret123'
-
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (pathname.startsWith('/admin')) {
-    const token = request.cookies.get('admin_token')?.value
+    // проверяем Firebase токен вместо старого admin_token
+    const token = request.cookies.get('firebase_token')?.value
 
-    if (!token || token !== ADMIN_TOKEN) {
-      return NextResponse.redirect(new URL('/login', request.url))
+    if (!token) {
+      return NextResponse.redirect(new URL('/auth/login', request.url))
     }
 
     const response = NextResponse.next()
