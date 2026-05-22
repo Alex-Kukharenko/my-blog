@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
 import { firebaseClientAuth } from '@/lib/firebase/client'
 import styles from './RegisterForm.module.css'
 
@@ -17,6 +17,7 @@ export default function RegisterForm() {
     setError(null)
 
     const formData = new FormData(e.currentTarget)
+    const name = formData.get('name') as string
     const email = formData.get('email') as string
     const password = formData.get('password') as string
 
@@ -26,6 +27,9 @@ export default function RegisterForm() {
         email,
         password,
       )
+      await updateProfile(userCredential.user, {
+        displayName: name,
+      })
 
       const token = await userCredential.user.getIdToken()
 
@@ -48,6 +52,17 @@ export default function RegisterForm() {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       {error && <p className={styles.error}>{error}</p>}
+
+      <div className={styles.field}>
+        <label className={styles.label}>Имя</label>
+        <input
+          className={styles.input}
+          name="name"
+          type="text"
+          placeholder="Иван Иванов"
+          required
+        />
+      </div>
 
       <div className={styles.field}>
         <label className={styles.label}>Email</label>

@@ -6,6 +6,7 @@ export interface IPost {
   category: string
   date: string
   userId: string
+  authorName: string
   slug: string
   createdAt?: number
   updatedAt?: number

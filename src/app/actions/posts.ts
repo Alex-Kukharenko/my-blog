@@ -30,7 +30,7 @@ export async function createPost(formData: FormData) {
     redirect('/admin/new?error=short')
   }
 
-  await createFirestorePost(data, user.uid)
+  await createFirestorePost(data, user.uid, user.displayName ?? 'Anonymous')
 
   revalidatePath('/admin')
   revalidatePath('/blog')

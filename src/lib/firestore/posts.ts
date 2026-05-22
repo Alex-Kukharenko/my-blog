@@ -29,7 +29,11 @@ export async function getFirestorePostBySlug(slug: string): Promise<IPost | null
   return { id: doc.id, ...doc.data() } as IPost
 }
 
-export async function createFirestorePost(data: ICreatePost, userId: string): Promise<IPost> {
+export async function createFirestorePost(
+  data: ICreatePost,
+  userId: string,
+  authorName: string,
+): Promise<IPost> {
   const translitMap: Record<string, string> = {
     а: 'a',
     б: 'b',
@@ -79,6 +83,7 @@ export async function createFirestorePost(data: ICreatePost, userId: string): Pr
     ...data,
     slug,
     userId,
+    authorName,
     date: new Date().toISOString(),
     createdAt: Date.now(),
     updatedAt: Date.now(),
