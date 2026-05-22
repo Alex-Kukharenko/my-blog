@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { useSavedStore } from '@/store/savedStore'
 import styles from './SavedPanel.module.css'
-import type { Post } from '@/lib/api'
+import { IPost } from '@/models/interfaces/post.interfaces'
 
 type Props = {
-  posts: Post[]
+  posts: IPost[]
 }
 
 export default function SavedPanel({ posts }: Props) {

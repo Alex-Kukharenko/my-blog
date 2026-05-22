@@ -20,6 +20,15 @@ export async function getFirestorePost(id: string): Promise<IPost | null> {
   return { id: doc.id, ...doc.data() } as IPost
 }
 
+export async function getFirestorePostBySlug(slug: string): Promise<IPost | null> {
+  const snapshot = await adminDb.collection(COLLECTION).where('slug', '==', slug).limit(1).get()
+
+  if (snapshot.empty) return null
+
+  const doc = snapshot.docs[0]
+  return { id: doc.id, ...doc.data() } as IPost
+}
+
 export async function createFirestorePost(data: ICreatePost, userId: string): Promise<IPost> {
   const translitMap: Record<string, string> = {
     а: 'a',

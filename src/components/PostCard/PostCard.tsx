@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import type { Post } from '@/lib/api'
 import styles from './PostCard.module.css'
+import { IPost } from '@/models/interfaces/post.interfaces'
 
 type Props = {
-  post: Post
+  post: IPost
   showDate?: boolean
 }
 

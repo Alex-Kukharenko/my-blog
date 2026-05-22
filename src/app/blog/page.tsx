@@ -1,9 +1,8 @@
-import PostCard from '@/components/PostCard/PostCard'
 import styles from './Home.module.css'
-import { getPosts } from '@/lib/api'
 import type { Metadata } from 'next'
 import SavedPanel from '@/components/SavedPanel/SavedPanel'
 import CategoryFilter from '@/components/CategoryFilter/CategoryFilter'
+import { getFirestorePosts } from '@/lib/firestore/posts'
 
 export const metadata: Metadata = {
   title: 'Все статьи',
@@ -16,8 +15,9 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const posts = await getPosts()
+  const posts = await getFirestorePosts()
   const categories = [...new Set(posts.map((p) => p.category))]
+
   return (
     <main className={styles.container}>
       <h1 className={styles.heading}>Блог</h1>

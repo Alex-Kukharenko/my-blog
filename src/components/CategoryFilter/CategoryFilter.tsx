@@ -3,10 +3,10 @@
 import { useState } from 'react'
 import PostCard from '@/components/PostCard/PostCard'
 import styles from './CategoryFilter.module.css'
-import type { Post } from '@/lib/api'
+import { IPost } from '@/models/interfaces/post.interfaces'
 
 type Props = {
-  posts: Post[]
+  posts: IPost[]
   categories: string[]
 }
 

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getPosts, getPost } from '@/lib/api'
+import { getFirestorePosts, getFirestorePostBySlug } from '@/lib/firestore/posts'
 import styles from './BlogPost.module.css'
 import type { Metadata } from 'next'
 import LikeButton from '@/components/LikeButton/LikeButton'
@@ -9,20 +9,19 @@ import SaveButton from '@/components/SaveButton/SaveButton'
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  const posts = await getPosts()
+  const posts = await getFirestorePosts()
   return posts.map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const post = await getPost(slug)
+  const post = await getFirestorePostBySlug(slug)
 
   if (!post) return { title: 'Статья не найдена' }
 
   return {
     title: post.title,
     description: post.excerpt,
-
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -33,9 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const post = await getPost(slug)
+  const post = await getFirestorePostBySlug(slug)
   if (!post) notFound()
 
   return (
@@ -53,6 +52,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </Link>
 
         <h1 className={styles.title}>{post.title}</h1>
+
         <p className={styles.meta}>
           <time dateTime={post.date}>
             {new Date(post.date).toLocaleDateString('ru-RU', {
