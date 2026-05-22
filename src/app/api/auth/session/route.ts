@@ -5,11 +5,18 @@ import { adminAuth } from '@/lib/firebase/server'
 export async function POST(request: NextRequest) {
   const { token } = await request.json()
 
+  console.log('🔑 Token received, verifying...')
+
   try {
-    await adminAuth.verifyIdToken(token)
+    // добавляем таймаут 10 секунд
+    const decoded = await Promise.race([
+      adminAuth.verifyIdToken(token),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 10000)),
+    ])
+
+    console.log('✅ Token verified:', (decoded as { uid: string }).uid)
 
     const response = NextResponse.json({ success: true })
-
     response.cookies.set('firebase_token', token, {
       httpOnly: true,
       secure: false,
@@ -18,7 +25,8 @@ export async function POST(request: NextRequest) {
     })
 
     return response
-  } catch {
+  } catch (err) {
+    console.log('❌ Error:', err)
     return NextResponse.json({ error: 'Invalid token' }, { status: 401 })
   }
 }

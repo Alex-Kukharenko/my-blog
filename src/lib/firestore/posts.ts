@@ -21,10 +21,50 @@ export async function getFirestorePost(id: string): Promise<IPost | null> {
 }
 
 export async function createFirestorePost(data: ICreatePost, userId: string): Promise<IPost> {
+  const translitMap: Record<string, string> = {
+    а: 'a',
+    б: 'b',
+    в: 'v',
+    г: 'g',
+    д: 'd',
+    е: 'e',
+    ё: 'yo',
+    ж: 'zh',
+    з: 'z',
+    и: 'i',
+    й: 'y',
+    к: 'k',
+    л: 'l',
+    м: 'm',
+    н: 'n',
+    о: 'o',
+    п: 'p',
+    р: 'r',
+    с: 's',
+    т: 't',
+    у: 'u',
+    ф: 'f',
+    х: 'h',
+    ц: 'ts',
+    ч: 'ch',
+    ш: 'sh',
+    щ: 'sch',
+    ъ: '',
+    ы: 'y',
+    ь: '',
+    э: 'e',
+    ю: 'yu',
+    я: 'ya',
+  }
+
   const slug = data.title
     .toLowerCase()
+    .split('')
+    .map((char) => translitMap[char] ?? char)
+    .join('')
     .replace(/\s+/g, '-')
-    .replace(/[^a-zа-я0-9-]/g, '')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
 
   const post: Omit<IPost, 'id'> = {
     ...data,
