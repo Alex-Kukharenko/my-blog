@@ -7,9 +7,14 @@ import {
   updateFirestorePost,
   deleteFirestorePost,
 } from '@/lib/firestore/posts'
+import { getUser } from '@/lib/auth/getUser'
 import type { ICreatePost } from '@/models/interfaces/post.interfaces'
 
 export async function createPost(formData: FormData) {
+  const user = await getUser()
+
+  if (!user) redirect('/auth/login')
+
   const data: ICreatePost = {
     title: formData.get('title') as string,
     body: formData.get('body') as string,
@@ -25,8 +30,7 @@ export async function createPost(formData: FormData) {
     redirect('/admin/new?error=short')
   }
 
-  // TODO: получить реального пользователя из сессии
-  await createFirestorePost(data, 'admin')
+  await createFirestorePost(data, user.uid)
 
   revalidatePath('/admin')
   revalidatePath('/blog')
@@ -34,8 +38,11 @@ export async function createPost(formData: FormData) {
 }
 
 export async function updatePost(formData: FormData) {
-  const id = formData.get('id') as string
+  const user = await getUser()
 
+  if (!user) redirect('/auth/login')
+
+  const id = formData.get('id') as string
   const data: Partial<ICreatePost> = {
     title: formData.get('title') as string,
     body: formData.get('body') as string,
@@ -53,6 +60,10 @@ export async function updatePost(formData: FormData) {
 }
 
 export async function deletePost(formData: FormData) {
+  const user = await getUser()
+
+  if (!user) redirect('/auth/login')
+
   const id = formData.get('id') as string
 
   if (!id) redirect('/admin?error=noid')
