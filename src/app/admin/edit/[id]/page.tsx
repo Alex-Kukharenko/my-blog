@@ -1,66 +1,30 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { useRouter, useParams } from 'next/navigation'
-import type { Post } from '@/lib/api'
+import { notFound } from 'next/navigation'
+import { getFirestorePost } from '@/lib/firestore/posts'
+import { updatePost } from '@/app/actions/posts'
 import styles from './EditPost.module.css'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://alexk.lightboxapi.ru/posts'
+type Props = {
+  params: Promise<{ id: string }>
+}
 
-export default function EditPostPage() {
-  const router = useRouter()
-  const { id } = useParams<{ id: string }>()
+export const metadata = {
+  title: 'Редактировать статью',
+}
 
-  const [post, setPost] = useState<Post | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+export default async function EditPostPage({ params }: Props) {
+  const { id } = await params
+  const post = await getFirestorePost(id)
 
-  // загружаем пост по id в браузере
-  useEffect(() => {
-    async function fetchPost() {
-      try {
-        const res = await fetch(API_URL)
-        if (!res.ok) throw new Error(`Ошибка: ${res.status}`)
-        const posts: Post[] = await res.json()
-        const found = posts.find((p) => p.id === Number(id))
-        if (!found) throw new Error('Статья не найдена')
-        setPost(found)
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Неизвестная ошибка')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchPost()
-  }, [id])
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-
-    const updated = {
-      id: Number(id),
-      title: formData.get('title') as string,
-      category: formData.get('category') as string,
-      excerpt: formData.get('excerpt') as string,
-      body: formData.get('body') as string,
-    }
-
-    console.log('Обновлённая статья:', updated)
-    alert('Статья обновлена! (имитация)')
-    router.push('/admin')
-  }
-
-  if (loading) return <p className={styles.state}>Загрузка...</p>
-  if (error) return <p className={styles.error}>{error}</p>
-  if (!post) return null
+  if (!post) notFound()
 
   return (
     <div>
       <h1 className={styles.heading}>Редактировать статью</h1>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
+      <form className={styles.form} action={updatePost}>
+        {/* передаём id скрытым полем */}
+        <input type="hidden" name="id" value={post.id} />
+
         <div className={styles.field}>
           <label className={styles.label}>Заголовок</label>
           <input className={styles.input} name="title" defaultValue={post.title} required />
@@ -91,9 +55,9 @@ export default function EditPostPage() {
           <button type="submit" className={styles.button}>
             Сохранить изменения
           </button>
-          <button type="button" className={styles.cancel} onClick={() => router.push('/admin')}>
+          <a href="/admin" className={styles.cancel}>
             Отмена
-          </button>
+          </a>
         </div>
       </form>
     </div>
