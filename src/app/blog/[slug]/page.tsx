@@ -61,6 +61,8 @@ export default async function BlogPostPage({ params }: Props) {
               year: 'numeric',
             })}
           </time>
+
+          <span className={styles.author}>✍️ {post.authorName ?? 'Anonymous'}</span>
         </p>
 
         <p className={styles.body}>{post.body}</p>
