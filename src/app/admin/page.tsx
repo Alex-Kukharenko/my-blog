@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { getPosts } from '@/lib/api'
+import { getFirestorePosts } from '@/lib/firestore/posts'
+import { deletePost } from '@/app/actions/posts'
 import styles from './AdminPage.module.css'
 import RevalidateButton from '@/components/RevalidateButton/RevalidateButton'
 
@@ -8,7 +9,7 @@ export const metadata = {
 }
 
 export default async function AdminPage() {
-  const posts = await getPosts()
+  const posts = await getFirestorePosts()
 
   return (
     <div>
@@ -22,30 +23,40 @@ export default async function AdminPage() {
         </div>
       </div>
 
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th className={styles.th}>Заголовок</th>
-            <th className={styles.th}>Категория</th>
-            <th className={styles.th}>Дата</th>
-            <th className={styles.th}>Действия</th>
-          </tr>
-        </thead>
-        <tbody>
-          {posts.map((post) => (
-            <tr key={post.id} className={styles.row}>
-              <td className={styles.td}>{post.title}</td>
-              <td className={styles.td}>{post.category}</td>
-              <td className={styles.td}>{new Date(post.date).toLocaleDateString('ru-RU')}</td>
-              <td className={styles.td}>
-                <Link href={`/admin/edit/${post.id}`} className={styles.edit}>
-                  Редактировать
-                </Link>
-              </td>
+      {posts.length === 0 && <p className={styles.empty}>Статей пока нет — создайте первую!</p>}
+
+      {posts.length > 0 && (
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th className={styles.th}>Заголовок</th>
+              <th className={styles.th}>Категория</th>
+              <th className={styles.th}>Дата</th>
+              <th className={styles.th}>Действия</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {posts.map((post) => (
+              <tr key={post.id} className={styles.row}>
+                <td className={styles.td}>{post.title}</td>
+                <td className={styles.td}>{post.category}</td>
+                <td className={styles.td}>{new Date(post.date).toLocaleDateString('ru-RU')}</td>
+                <td className={styles.td}>
+                  <Link href={`/admin/edit/${post.id}`} className={styles.edit}>
+                    Редактировать
+                  </Link>
+                  <form style={{ display: 'inline' }} action={deletePost}>
+                    <input type="hidden" name="id" value={post.id} />
+                    <button type="submit" className={styles.delete}>
+                      Удалить
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   )
 }
