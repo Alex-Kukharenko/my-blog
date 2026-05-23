@@ -2,6 +2,8 @@ import Link from 'next/link'
 import styles from './Landing.module.css'
 import './globals.css'
 import { Metadata } from 'next'
+import { getPosts, getCategories } from '@/lib/api'
+import { pluralize } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Мой блог — главная',
@@ -13,7 +15,10 @@ export const metadata: Metadata = {
     url: '/',
   },
 }
-export default function LandingPage() {
+
+export default async function LandingPage() {
+  const [posts, categories] = await Promise.all([getPosts(), getCategories()])
+
   return (
     <div className={styles.container}>
       <main className={styles.hero}>
@@ -40,19 +45,23 @@ export default function LandingPage() {
 
           <div className={styles.heroStats}>
             <div className={styles.stat}>
-              <span className={styles.statNumber}>10</span>
-              <span className={styles.statLabel}>Статей</span>
+              <span className={styles.statNumber}>{posts.length}</span>
+              <span className={styles.statLabel}>
+                {pluralize(posts.length, 'Статья', 'Статьи', 'Статей')}
+              </span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statNumber}>4</span>
-              <span className={styles.statLabel}>Темы</span>
+              <span className={styles.statNumber}>{categories.length}</span>
+              <span className={styles.statLabel}>
+                {pluralize(categories.length, 'Тема', 'Темы', 'Тем')}
+              </span>
             </div>
           </div>
         </div>
       </main>
 
       <footer className={styles.footer}>
-        <span className={styles.footerText}>© 2026 Мой блог</span>
+        <span className={styles.footerText}>© {new Date().getFullYear()} Мой блог</span>
         <Link href="/about" className={styles.footerLink}>
           О проекте
         </Link>
