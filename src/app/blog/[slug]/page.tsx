@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import { getPosts, getPost } from '@/lib/api'
 import styles from './BlogPost.module.css'
 import type { Metadata } from 'next'
+import LikeButton from '@/components/LikeButton/LikeButton'
+import SaveButton from '@/components/SaveButton/SaveButton'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -20,7 +22,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
-
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -31,23 +32,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = await getPost(slug)
   if (!post) notFound()
 
   return (
     <main className={styles.container}>
-      <Link href="/" className={styles.back}>
+      <Link href="/blog" className={styles.back}>
         ← Все статьи
       </Link>
 
       <article className={styles.article}>
-        <Link href={`/blog/categories/${post.category}`} className={styles.category}>
+        <Link
+          href={`/blog/categories/${encodeURIComponent(post.category)}`}
+          className={styles.category}
+        >
           {post.category}
         </Link>
 
         <h1 className={styles.title}>{post.title}</h1>
+
         <p className={styles.meta}>
           <time dateTime={post.date}>
             {new Date(post.date).toLocaleDateString('ru-RU', {
@@ -56,9 +61,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               year: 'numeric',
             })}
           </time>
+          <span className={styles.author}>✍️ {post.authorName ?? 'Аноним'}</span>
         </p>
 
         <p className={styles.body}>{post.body}</p>
+
+        <div className={styles.actions}>
+          <LikeButton slug={post.slug} />
+          <SaveButton slug={post.slug} />
+        </div>
       </article>
     </main>
   )
