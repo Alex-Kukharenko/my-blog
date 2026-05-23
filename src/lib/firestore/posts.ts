@@ -1,3 +1,4 @@
+//src/lib/firestore/posts.ts
 import { adminDb } from '@/lib/firebase/server'
 import type { IPost, ICreatePost } from '@/models/interfaces/post.interfaces'
 
@@ -5,6 +6,19 @@ const COLLECTION = 'posts'
 
 export async function getFirestorePosts(): Promise<IPost[]> {
   const snapshot = await adminDb.collection(COLLECTION).orderBy('createdAt', 'desc').get()
+
+  return snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  })) as IPost[]
+}
+
+export async function getFirestorePostsByUser(userId: string): Promise<IPost[]> {
+  const snapshot = await adminDb
+    .collection(COLLECTION)
+    .where('userId', '==', userId)
+    .orderBy('createdAt', 'desc')
+    .get()
 
   return snapshot.docs.map((doc) => ({
     id: doc.id,

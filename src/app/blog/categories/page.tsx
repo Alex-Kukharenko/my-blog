@@ -3,6 +3,7 @@ import { getCategories } from '@/lib/api'
 import styles from './Categories.module.css'
 import { pluralize } from '@/lib/utils'
 import { getCategoryColor } from '@/lib/categories'
+
 export const metadata = {
   title: 'Категории',
   description: 'Все категории блога',

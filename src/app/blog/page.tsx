@@ -2,7 +2,7 @@ import styles from './Home.module.css'
 import type { Metadata } from 'next'
 import SavedPanel from '@/components/SavedPanel/SavedPanel'
 import CategoryFilter from '@/components/CategoryFilter/CategoryFilter'
-import { getFirestorePosts } from '@/lib/firestore/posts'
+import { getPosts, getCategories } from '@/lib/api'
 
 export const metadata: Metadata = {
   title: 'Все статьи',
@@ -15,8 +15,9 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const posts = await getFirestorePosts()
-  const categories = [...new Set(posts.map((p) => p.category))]
+  const [posts, categoriesData] = await Promise.all([getPosts(), getCategories()])
+
+  const categories = categoriesData.map((c) => c.slug)
 
   return (
     <main className={styles.container}>

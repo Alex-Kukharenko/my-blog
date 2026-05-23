@@ -1,15 +1,21 @@
-import Link from 'next/link'
-import { getFirestorePosts } from '@/lib/firestore/posts'
 import { deletePost } from '@/app/actions/posts'
-import styles from './AdminPage.module.css'
 import RevalidateButton from '@/components/RevalidateButton/RevalidateButton'
+import { getUser } from '@/lib/auth/getUser'
+import { getFirestorePostsByUser } from '@/lib/firestore/posts'
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import styles from './AdminPage.module.css'
 
 export const metadata = {
   title: 'Все статьи',
 }
 
 export default async function AdminPage() {
-  const posts = await getFirestorePosts()
+  const user = await getUser()
+
+  if (!user) redirect('/auth/login')
+
+  const posts = await getFirestorePostsByUser(user.uid)
 
   return (
     <div>
@@ -22,6 +28,9 @@ export default async function AdminPage() {
           </Link>
         </div>
       </div>
+      <p className={styles.welcome}>
+        👋 Добро пожаловать, <strong>{user.displayName ?? user.email}</strong>
+      </p>
 
       {posts.length === 0 && <p className={styles.empty}>Статей пока нет — создайте первую!</p>}
 

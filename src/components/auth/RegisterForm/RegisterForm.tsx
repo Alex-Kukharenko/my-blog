@@ -27,11 +27,12 @@ export default function RegisterForm() {
         email,
         password,
       )
+
       await updateProfile(userCredential.user, {
         displayName: name,
       })
 
-      const token = await userCredential.user.getIdToken()
+      const token = await userCredential.user.getIdToken(true)
 
       await fetch('/api/auth/session', {
         method: 'POST',

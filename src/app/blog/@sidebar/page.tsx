@@ -2,6 +2,7 @@ import { getPosts } from '@/lib/api'
 import styles from './BlogLayout.module.css'
 import Link from 'next/link'
 import { getCategoryColor } from '@/lib/categories'
+
 export default async function Sidebar() {
   const posts = await getPosts()
   const recommended = posts.slice(0, 4)

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getFirestorePosts, getFirestorePostBySlug } from '@/lib/firestore/posts'
+import { getPosts, getPost } from '@/lib/api'
 import styles from './BlogPost.module.css'
 import type { Metadata } from 'next'
 import LikeButton from '@/components/LikeButton/LikeButton'
@@ -9,13 +9,13 @@ import SaveButton from '@/components/SaveButton/SaveButton'
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  const posts = await getFirestorePosts()
+  const posts = await getPosts()
   return posts.map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const post = await getFirestorePostBySlug(slug)
+  const post = await getPost(slug)
 
   if (!post) return { title: 'Статья не найдена' }
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const post = await getFirestorePostBySlug(slug)
+  const post = await getPost(slug)
   if (!post) notFound()
 
   return (
@@ -61,8 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
               year: 'numeric',
             })}
           </time>
-
-          <span className={styles.author}>✍️ {post.authorName ?? 'Anonymous'}</span>
+          <span className={styles.author}>✍️ {post.authorName ?? 'Аноним'}</span>
         </p>
 
         <p className={styles.body}>{post.body}</p>

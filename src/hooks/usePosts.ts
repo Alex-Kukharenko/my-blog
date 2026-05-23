@@ -1,12 +1,10 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import type { Post } from '@/lib/api'
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://alexk.lightboxapi.ru/posts'
+import type { IPost } from '@/models/interfaces/post.interfaces'
 
 type State = {
-  posts: Post[]
+  posts: IPost[]
   loading: boolean
   error: string | null
 }
@@ -21,9 +19,9 @@ export function usePosts() {
   useEffect(() => {
     async function fetchPosts() {
       try {
-        const res = await fetch(API_URL)
+        const res = await fetch('/api/posts')
         if (!res.ok) throw new Error(`Ошибка: ${res.status}`)
-        const data: Post[] = await res.json()
+        const data: IPost[] = await res.json()
         setState({ posts: data, loading: false, error: null })
       } catch (err) {
         setState({

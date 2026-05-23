@@ -1,50 +1,27 @@
-// lib/api.ts
+import { cache } from 'react'
+import {
+  getFirestorePosts,
+  getFirestorePostBySlug,
+  getFirestorePostsByUser,
+} from '@/lib/firestore/posts'
+import type { IPost } from '@/models/interfaces/post.interfaces'
 
-export type Post = {
-  id: number
-  slug: string
-  title: string
-  body: string
-  excerpt: string
-  category: string
-  date: string
-  userId: number
-}
+export const getPosts = cache(async (): Promise<IPost[]> => {
+  return getFirestorePosts()
+})
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://alexk.lightboxapi.ru/posts'
+export const getPost = cache(async (slug: string): Promise<IPost | null> => {
+  return getFirestorePostBySlug(slug)
+})
 
-async function fetchPosts(): Promise<Post[]> {
-  const res = await fetch(API_URL, {
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    next: {
-      revalidate: 3600,
-      tags: ['posts'],
-    },
-  })
-  if (!res.ok) throw new Error(`Ошибка загрузки: ${res.status}`)
-  return res.json()
-}
-
-export async function getPosts(): Promise<Post[]> {
-  return fetchPosts()
-}
-
-export async function getPost(slug: string): Promise<Post | null> {
-  const posts = await fetchPosts()
-  return posts.find((p) => p.slug === slug) ?? null
-}
-
-export async function getPostsByCategory(category: string): Promise<Post[]> {
-  const posts = await fetchPosts()
+export const getPostsByCategory = cache(async (category: string): Promise<IPost[]> => {
+  const posts = await getFirestorePosts()
   const decoded = decodeURIComponent(category)
   return posts.filter((p) => p.category === decoded)
-}
+})
 
-export async function getCategories(): Promise<{ slug: string; count: number }[]> {
-  const posts = await fetchPosts()
+export const getCategories = cache(async (): Promise<{ slug: string; count: number }[]> => {
+  const posts = await getFirestorePosts()
   const map = new Map<string, number>()
 
   for (const post of posts) {
@@ -54,4 +31,8 @@ export async function getCategories(): Promise<{ slug: string; count: number }[]
   return Array.from(map.entries())
     .map(([slug, count]) => ({ slug, count }))
     .sort((a, b) => a.slug.localeCompare(b.slug, 'ru'))
-}
+})
+
+export const getPostsByUser = cache(async (userId: string): Promise<IPost[]> => {
+  return getFirestorePostsByUser(userId)
+})

@@ -17,11 +17,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Категория: ${decoded}`,
     description: `Все статьи в категории «${decoded}»`,
-    openGraph: {
-      title: `Категория: ${decoded}`,
-      description: `Все статьи в категории «${decoded}»`,
-      url: `/blog/categories/${slug}`,
-    },
   }
 }
 
