@@ -38,7 +38,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <main className={styles.container}>
-      <Link href="/" className={styles.back}>
+      <Link href="/blog" className={styles.back}>
         ← Все статьи
       </Link>
 

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { getPosts } from '@/lib/api'
 import styles from './Categories.module.css'
 import { pluralize } from '@/lib/utils'
-
+import { getCategoryColor } from '@/lib/categories'
 export const metadata = {
   title: 'Категории',
   description: 'Все категории блога',
@@ -33,7 +33,9 @@ export default async function CategoriesPage() {
         {categories.map(({ slug, count }) => (
           <li key={slug} className={styles.card}>
             <Link href={`/blog/categories/${slug}`} className={styles.link}>
-              <span className={styles.categoryName}>{slug}</span>
+              <span style={{ color: getCategoryColor(slug) }} className={styles.categoryName}>
+                {slug}
+              </span>
               <span className={styles.categoryCount}>
                 {count} {pluralize(count, 'статья', 'статьи', 'статей')}
               </span>

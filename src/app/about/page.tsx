@@ -1,10 +1,16 @@
-// app/about/page.tsx
 import Link from 'next/link'
 import styles from './About.module.css'
 
-export const metadata = {
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
   title: 'О проекте',
   description: 'Что такое этот блог и зачем он существует',
+  openGraph: {
+    title: 'О проекте',
+    description: 'Что такое этот блог и зачем он существует',
+    url: '/about',
+  },
 }
 
 export default function AboutPage() {
